@@ -1,5 +1,6 @@
 from pathlib import Path
 import pytest
+import pymupdf
 from app.services.extraction import extract_text
 
 
@@ -25,3 +26,15 @@ def test_empty_file(tmp_path: Path) -> None:
 
     with pytest.raises(ValueError, match = "no extractable text"):
         extract_text(str(file_path))
+
+
+def test_pdf_extraction(tmp_path: Path) -> None:
+    file_path = tmp_path / "sample.pdf"
+
+    with pymupdf.open() as document:
+        page = document.new_page()
+        page.insert_text((72, 72), "This is a sample PDF document.")
+        document.save(file_path)
+
+    result = extract_text(str(file_path))
+    assert "This is a sample PDF document." in result
