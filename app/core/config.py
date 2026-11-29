@@ -9,3 +9,6 @@ if not GEMINI_API_KEY:
 
 EMBEDDING_MODEL = "gemini-embedding-001"
 EMBEDDING_DIMENSION = 3072
+
+QDRANT_URL = "http://localhost:6333"
+QDRANT_COLLECTION = "document_chunks"
