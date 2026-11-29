@@ -53,11 +53,25 @@ def store_chunks(
 def search_chunks(
         query_embedding: list[float],
         limit: int = 5,
+        document_id: str | None = None,
 ) -> list[dict]:
     """Retrieve the most relevant document chunks."""
+
+    query_filter = None
+    if document_id is not None:
+        query_filter = models.Filter(
+            must=[
+                models.FieldCondition(
+                    key="document_id",
+                    match=models.MatchValue(value=document_id),
+                )
+            ]
+        )
+
     results = client.query_points(
         collection_name=QDRANT_COLLECTION,
         query=query_embedding,
+        query_filter=query_filter,
         limit=limit,
         with_payload=True,
     ).points

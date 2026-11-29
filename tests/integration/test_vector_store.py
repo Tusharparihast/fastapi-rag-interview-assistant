@@ -30,6 +30,7 @@ def test_vector_storage_and_search():
     results = search_chunks(
         query_embedding=vector,
         limit=1,
+        document_id=document_id,
     )
 
     assert len(results) == 1
