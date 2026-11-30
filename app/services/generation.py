@@ -1,5 +1,8 @@
 from google import genai
 from google.genai import types
+import json
+from datetime import date
+
 
 from app.core.config import (
     GEMINI_API_KEY,
@@ -97,3 +100,59 @@ def contextualize_question(
         return question
 
     return response.text.strip()
+
+
+
+
+
+def extract_booking_details(
+    message: str,
+    history: list[dict[str, str]],
+) -> dict:
+    conversation = "\n".join(
+        f"{item['role']}: {item['content']}"
+        for item in history
+    )
+
+    prompt = f"""
+You are an interview booking assistant.
+
+Extract the following details from the conversation:
+- candidate_name
+- candidate_email
+- interview_date
+- interview_time
+
+Rules:
+1. Extract only information explicitly provided by the candidate.
+2. Use null for any missing information.
+3. Format interview_date as YYYY-MM-DD.
+4. Format interview_time as HH:MM using 24-hour time.
+5. Interpret relative dates using today's date: {date.today().isoformat()}.
+6. Do not invent or assume any details.
+7. Return only valid JSON. Do not include Markdown.
+
+Previous conversation:
+{conversation}
+
+Latest candidate message:
+{message}
+
+Required JSON format:
+{{
+    "candidate_name": null,
+    "candidate_email": null,
+    "interview_date": null,
+    "interview_time": null
+}}
+"""
+
+    response = client.models.generate_content(
+        model=GENERATION_MODEL,
+        contents=prompt,
+    )
+
+    if not response.text:
+        raise ValueError("Gemini returned an empty booking response.")
+
+    return json.loads(response.text)
