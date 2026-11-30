@@ -32,3 +32,41 @@ def save_message(
     pipeline.ltrim(key, -MAX_MESSAGES, -1)
     pipeline.expire(key, MEMORY_TTL)
     pipeline.execute()
+
+
+
+def get_booking_draft(session_id: str) -> dict | None:
+    key = f"booking:{session_id}"
+    draft = redis_client.get(key)
+
+    if draft is None:
+        return None
+
+    return json.loads(draft)
+
+
+
+def save_booking_draft(session_id: str, details: dict) -> None:
+    key = f"booking:{session_id}"
+
+    redis_client.set(
+        key,
+        json.dumps(details),
+        ex=MEMORY_TTL,
+    )
+
+
+
+def clear_booking_draft(session_id: str) -> None:
+    key = f"booking:{session_id}"
+    redis_client.delete(key)
+
+
+def get_booking_status(session_id: str) -> str | None:
+    key = f"booking_status:{session_id}"
+    return redis_client.get(key)
+
+
+def save_booking_status(session_id: str, status: str) -> None:
+    key = f"booking_status:{session_id}"
+    redis_client.set(key, status, ex=MEMORY_TTL)

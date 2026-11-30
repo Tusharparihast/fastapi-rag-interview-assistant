@@ -15,7 +15,8 @@ class InterviewBooking(Base):
         nullable=False,
     )
 
-    email: Mapped[str] = mapped_column(
+    candidate_email: Mapped[str] = mapped_column(
+        "email",
         String(255),
         nullable=False,
         index=True,
