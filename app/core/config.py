@@ -19,5 +19,5 @@ REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
 
 GENERATION_MODEL = os.getenv(
     "GENERATION_MODEL",
-    "gemini-3.8-flash",
+    "gemini-3.5-flash-lite",
 )
