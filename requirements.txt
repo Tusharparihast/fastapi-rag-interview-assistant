@@ -1,20 +1,31 @@
+# FastAPI
 fastapi
 uvicorn[standard]
 
+# Document Processing
 PyMuPDF==2.2
 
-pytest==8.4.2
+# AI / LLM
+google-genai==3.6.1
 
-google-genai == 3.6.1
-python-dotenv == 1.2.4 # used to load environment variables from a .env file
+# Environment Variables
+python-dotenv==1.2.4
 
+# Vector Database
 qdrant-client==1.20.0
 
+# SQL Database
 SQLAlchemy==2.0.44
 psycopg[binary]==3.2.12
 
+# File Uploads
 python-multipart==0.0.34
 
+# Redis Memory
 redis==6.4.0
 
+# Data Validation
 email-validator==2.3.0
+
+# Testing
+pytest==8.4.2
